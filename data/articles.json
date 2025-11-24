@@ -134,6 +134,18 @@
 "image" : "data/img/Article12-img.png",
 "hideImage" : true ,
 "views":0
+},
+{
+"id": 13 ,
+"title": "Practical Quantum Physics? Quantum Sensing Says Yes",
+"summary": "Quantum sensing leverages fragile quantum effects for ultra-precise measurements without requiring deep, error-prone quantum circuits, making it far more practical and near-term than quantum computing..",
+"author": "NA",
+"date": "2025-11-24",
+"tags": ["", ""],
+"contentPath": "data/content/Article13-112025.md",
+"image" : "data/img/Article13-CF.png",
+"hideImage" : true ,
+"views":0
 }
 
 ]

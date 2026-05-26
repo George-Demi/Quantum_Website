@@ -1,71 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
-
-  // ====== MOBILE HAMBURGER MENU FUNCTIONALITY ======
-  // Only runs when hamburger elements exist (mobile view)
-  const hamburger = document.getElementById('hamburger-btn');
-  const navMobile = document.getElementById('nav-mobile');
-  const navOverlay = document.getElementById('nav-overlay');
-  const navClose = document.getElementById('nav-close');
-
-  // Only initialize hamburger menu if elements exist
-  if (hamburger && navMobile && navOverlay && navClose) {
-    
-    // Function to open mobile menu
-    function openMobileMenu() {
-      hamburger.classList.add('active');
-      navMobile.classList.add('active');
-      navOverlay.classList.add('active');
-      document.body.style.overflow = 'hidden'; // Prevent background scrolling
-    }
-
-    // Function to close mobile menu
-    function closeMobileMenu() {
-      hamburger.classList.remove('active');
-      navMobile.classList.remove('active');
-      navOverlay.classList.remove('active');
-      document.body.style.overflow = ''; // Restore scrolling
-    }
-
-    // Hamburger button click handler
-    hamburger.addEventListener('click', function() {
-      if (navMobile.classList.contains('active')) {
-        closeMobileMenu();
-      } else {
-        openMobileMenu();
-      }
-    });
-
-    // Close when clicking overlay
-    navOverlay.addEventListener('click', closeMobileMenu);
-
-    // Close when clicking close button
-    navClose.addEventListener('click', closeMobileMenu);
-
-    // Close when clicking any mobile menu link
-    const mobileLinks = document.querySelectorAll('.nav-mobile-menu a');
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', closeMobileMenu);
-    });
-
-    // Close menu when resizing from mobile to desktop
-    window.addEventListener('resize', function() {
-      if (window.innerWidth > 768) {
-        closeMobileMenu();
-      }
-    });
-
-    // Close menu when pressing Escape key
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && navMobile.classList.contains('active')) {
-        closeMobileMenu();
-      }
-    });
-  }
-
-  // ====== YOUR EXISTING ARTICLES PAGE FUNCTIONALITY ======
   const articlesContainer = document.getElementById("articles-list");
   const searchTitle = document.getElementById("search-title");
-  const filterButtons = document.querySelectorAll(".filter-btn");
   const sortSelect = document.getElementById("sort-select");
 
   let allArticles = [];
@@ -126,22 +61,50 @@ document.addEventListener("DOMContentLoaded", () => {
       const card = document.createElement("article");
       card.className = "article-card";
 
-      card.innerHTML = `
-        <div class="article-card-inner">
-          <div class="article-card-content">
-            <h3>${article.title}</h3>
-            <p>${article.summary}</p>
-            <div class="meta">
-              <span class="date">${article.date}</span>
-            </div>
-            <a href="article.html?id=${article.id}" class="read-more">Read more</a>
-          </div>
-          <div class="article-card-image-wrapper">
-            <img src="${article.image}" class="article-card-image" alt="${article.title}">
-          </div>
-        </div>
-      `;
+      const inner = document.createElement("div");
+      inner.className = "article-card-inner";
 
+      const content = document.createElement("div");
+      content.className = "article-card-content";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = article.title;
+
+      const p = document.createElement("p");
+      p.textContent = article.summary;
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+
+      const dateSpan = document.createElement("span");
+      dateSpan.className = "date";
+      dateSpan.textContent = new Date(article.date + "T00:00:00").toLocaleDateString("en-US", {
+        year: "numeric", month: "long", day: "numeric"
+      });
+      meta.appendChild(dateSpan);
+
+      const readMore = document.createElement("a");
+      readMore.href = `article.html?id=${article.id}`;
+      readMore.className = "read-more";
+      readMore.textContent = "Read more";
+
+      content.appendChild(h3);
+      content.appendChild(p);
+      content.appendChild(meta);
+      content.appendChild(readMore);
+
+      const imageWrapper = document.createElement("div");
+      imageWrapper.className = "article-card-image-wrapper";
+
+      const img = document.createElement("img");
+      img.src = article.image;
+      img.className = "article-card-image";
+      img.alt = article.title;
+      imageWrapper.appendChild(img);
+
+      inner.appendChild(content);
+      inner.appendChild(imageWrapper);
+      card.appendChild(inner);
       articlesContainer.appendChild(card);
     });
   }

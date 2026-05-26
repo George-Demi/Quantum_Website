@@ -1,68 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-
-  // ====== MOBILE HAMBURGER MENU FUNCTIONALITY ======
-  // Only runs when hamburger elements exist (mobile view)
-  const hamburger = document.getElementById('hamburger-btn');
-  const navMobile = document.getElementById('nav-mobile');
-  const navOverlay = document.getElementById('nav-overlay');
-  const navClose = document.getElementById('nav-close');
-
-  // Only initialize hamburger menu if elements exist
-  if (hamburger && navMobile && navOverlay && navClose) {
-    
-    // Function to open mobile menu
-    function openMobileMenu() {
-      hamburger.classList.add('active');
-      navMobile.classList.add('active');
-      navOverlay.classList.add('active');
-      document.body.style.overflow = 'hidden'; // Prevent background scrolling
-    }
-
-    // Function to close mobile menu
-    function closeMobileMenu() {
-      hamburger.classList.remove('active');
-      navMobile.classList.remove('active');
-      navOverlay.classList.remove('active');
-      document.body.style.overflow = ''; // Restore scrolling
-    }
-
-    // Hamburger button click handler
-    hamburger.addEventListener('click', function() {
-      if (navMobile.classList.contains('active')) {
-        closeMobileMenu();
-      } else {
-        openMobileMenu();
-      }
-    });
-
-    // Close when clicking overlay
-    navOverlay.addEventListener('click', closeMobileMenu);
-
-    // Close when clicking close button
-    navClose.addEventListener('click', closeMobileMenu);
-
-    // Close when clicking any mobile menu link
-    const mobileLinks = document.querySelectorAll('.nav-mobile-menu a');
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', closeMobileMenu);
-    });
-
-    // Close menu when resizing from mobile to desktop
-    window.addEventListener('resize', function() {
-      if (window.innerWidth > 768) {
-        closeMobileMenu();
-      }
-    });
-
-    // Close menu when pressing Escape key
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && navMobile.classList.contains('active')) {
-        closeMobileMenu();
-      }
-    });
-  }
-
-  // ====== YOUR EXISTING ARTICLE LOADER FUNCTIONALITY ======
   const urlParams = new URLSearchParams(window.location.search);
   const articleId = parseInt(urlParams.get("id"));
 
@@ -98,14 +34,49 @@ document.addEventListener("DOMContentLoaded", () => {
         imageEl.style.display = "none";  // hide image if not available and if hideImage is true in json file
       }
       // ( name of author anonymous for now) authorEl.textContent = article.author;
-      dateEl.textContent = article.date;
+      dateEl.textContent = new Date(article.date + "T00:00:00").toLocaleDateString("en-US", {
+        year: "numeric", month: "long", day: "numeric"
+      });
+
+      // ✅ Update SEO meta tags dynamically
+      const pageTitle = `${article.title} | Quantum Research Brief`;
+      const pageUrl = `https://www.quantumresearchbrief.com/article.html?id=${article.id}`;
+      const pageImage = article.image ? `https://www.quantumresearchbrief.com/${article.image}` : 'https://www.quantumresearchbrief.com/data/img/Logo-QRB.png';
+
+      // Update page title and meta description
+      document.title = pageTitle;
+      document.querySelector('meta[name="description"]').setAttribute('content', article.summary);
+
+      // Update Open Graph tags
+      document.getElementById('og-url').setAttribute('content', pageUrl);
+      document.getElementById('og-title').setAttribute('content', pageTitle);
+      document.getElementById('og-description').setAttribute('content', article.summary);
+      document.getElementById('og-image').setAttribute('content', pageImage);
+      document.getElementById('article-published-time').setAttribute('content', article.date);
+
+      // Update Twitter Card tags
+      document.getElementById('twitter-url').setAttribute('content', pageUrl);
+      document.getElementById('twitter-title').setAttribute('content', pageTitle);
+      document.getElementById('twitter-description').setAttribute('content', article.summary);
+      document.getElementById('twitter-image').setAttribute('content', pageImage);
+
+      // Update canonical URL
+      document.getElementById('canonical-url').setAttribute('href', pageUrl);
 
       // Load .md content from path
       fetch(article.contentPath)
         .then(res => res.text())
         .then(markdown => {
           // Convert Markdown to HTML
-          contentEl.innerHTML = marked.parse(markdown);
+          const rawHTML = marked.parse(markdown);
+
+          // ✅ Sanitize HTML to prevent XSS attacks
+          const cleanHTML = DOMPurify.sanitize(rawHTML, {
+            ADD_TAGS: ['math', 'mrow', 'mi', 'mo', 'mn', 'msup', 'msub', 'mfrac'], // Allow MathML tags
+            ADD_ATTR: ['xmlns'] // Allow MathML attributes
+          });
+
+          contentEl.innerHTML = cleanHTML;
 
           // ✅ Trigger MathJax to typeset the LaTeX content
           if (window.MathJax) {

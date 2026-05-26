@@ -3,7 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quantum Research Brief</title>
+
+  <title>Quantum Research Brief - Latest Advances in Quantum Research</title>
+  <meta name="description" content="Stay up to date with the latest advances in quantum research through concise summaries of recent breakthroughs in quantum computing, quantum sensing, quantum communications, and quantum physics." />
+  <link rel="canonical" href="https://www.quantumresearchbrief.com/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.quantumresearchbrief.com/" />
+  <meta property="og:title" content="Quantum Research Brief - Latest Advances in Quantum Research" />
+  <meta property="og:description" content="Stay up to date with the latest advances in quantum research through concise summaries of recent breakthroughs in quantum computing, quantum sensing, and quantum physics." />
+  <meta property="og:image" content="https://www.quantumresearchbrief.com/data/img/Logo-QRB.png" />
+  <meta property="og:site_name" content="Quantum Research Brief" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://www.quantumresearchbrief.com/" />
+  <meta property="twitter:title" content="Quantum Research Brief - Latest Advances in Quantum Research" />
+  <meta property="twitter:description" content="Stay up to date with the latest advances in quantum research through concise summaries of recent breakthroughs in quantum computing, quantum sensing, and quantum physics." />
+  <meta property="twitter:image" content="https://www.quantumresearchbrief.com/data/img/Logo-QRB.png" />
+
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" type="image/png" href="/data/img/favicon.png">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZRLG6DH5Z"></script>
@@ -93,8 +112,15 @@
 
   <!-- ====== Footer ====== -->
   <footer class="container">
-    <p>&copy; 2025 Quantum Research Brief. All rights reserved.</p>
+    <p>&copy; <span id="copyright-year"></span> Quantum Research Brief. All rights reserved.</p>
   </footer>
+  <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+
+  <!-- ✅ DOMPurify for XSS protection -->
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+
+  <!-- ====== Shared Mobile Menu ====== -->
+  <script src="js/mobile-menu.js"></script>
 
   <!-- ====== External Script ====== -->
   <script src="js/index-loader.js"></script>

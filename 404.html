@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>404 Not Found | Quantum Reasearch Brief</title>
+  <title>404 Not Found | Quantum Research Brief</title>
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" type="image/png" href="/data/img/favicon.png">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZRLG6DH5Z"></script>
@@ -54,7 +54,7 @@
 <body>
   <header>
     <div class="container">
-      <h1><a href="index.html">Quantum Reasearch Brief</a></h1>
+      <h1><a href="index.html">Quantum Research Brief</a></h1>
       <nav>
         <a href="index.html">Home</a>
         <a href="articles.html">Articles</a>
@@ -72,8 +72,9 @@
 
   <footer>
     <div class="container">
-      <p>&copy; 2025 Quantum Reasearch Brief. All rights reserved.</p>
+      <p>&copy; <span id="copyright-year"></span> Quantum Research Brief. All rights reserved.</p>
     </div>
   </footer>
+  <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

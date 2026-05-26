@@ -1,0 +1,11 @@
+# robots.txt for Quantum Research Brief
+# Allow all search engines to crawl the site
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://www.quantumresearchbrief.com/sitemap.xml
+
+# Optional: Crawl delay (in seconds) - uncomment if needed
+# Crawl-delay: 1

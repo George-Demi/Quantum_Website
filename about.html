@@ -3,7 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>About | Quantum Research Brief</title>
+  <meta name="description" content="Learn about Quantum Research Brief, our mission to provide concise summaries of the latest advances in quantum computing, quantum sensing, and quantum physics research." />
+  <link rel="canonical" href="https://www.quantumresearchbrief.com/about.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.quantumresearchbrief.com/about.html" />
+  <meta property="og:title" content="About | Quantum Research Brief" />
+  <meta property="og:description" content="Learn about Quantum Research Brief and our mission to provide concise summaries of the latest advances in quantum research." />
+  <meta property="og:image" content="https://www.quantumresearchbrief.com/data/img/Logo-QRB.png" />
+  <meta property="og:site_name" content="Quantum Research Brief" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://www.quantumresearchbrief.com/about.html" />
+  <meta property="twitter:title" content="About | Quantum Research Brief" />
+  <meta property="twitter:description" content="Learn about Quantum Research Brief and our mission to provide concise summaries of the latest advances in quantum research." />
+  <meta property="twitter:image" content="https://www.quantumresearchbrief.com/data/img/Logo-QRB.png" />
+
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" type="image/png" href="/data/img/favicon.png">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZRLG6DH5Z"></script>
@@ -97,8 +116,9 @@ world of quantum.
   </main>
 
   <footer class="container">
-    <p>&copy; 2025 Quantum Research Brief. All rights reserved.</p>
+    <p>&copy; <span id="copyright-year"></span> Quantum Research Brief. All rights reserved.</p>
   </footer>
+  <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
 
   <script>
     // ====== MOBILE HAMBURGER MENU FUNCTIONALITY ======

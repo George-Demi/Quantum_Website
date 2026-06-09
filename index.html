@@ -23,6 +23,9 @@
   <meta property="twitter:description" content="Stay up to date with the latest advances in quantum research through concise summaries of recent breakthroughs in quantum computing, quantum sensing, and quantum physics." />
   <meta property="twitter:image" content="https://www.quantumresearchbrief.com/data/img/Logo-QRB.png" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" type="image/png" href="/data/img/favicon.png">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZRLG6DH5Z"></script>
@@ -34,29 +37,22 @@
   </script>
 </head>
 <body>
-<!-- ====== Header ====== -->
-<header>
-  <div class="header-container container">
-    <!-- Logo on far left -->
-    <a href="index.html" class="site-logo">
-      <img src="data/img/Logo-QRB.png" alt="Quantum Research Brief Logo">
-    </a>
 
-    <!-- Desktop Navigation center-left (visible on desktop) -->
-    <nav class="nav-menu">
+<!-- ====== Masthead ====== -->
+<header class="q-masthead">
+  <div class="q-container q-masthead-inner">
+    <a href="index.html" class="q-logo">
+      <img src="data/img/Logo-QRB.png" alt="Quantum Research Brief">
+    </a>
+    <nav class="q-nav">
       <a href="index.html" class="active">Home</a>
       <a href="articles.html">Articles</a>
       <a href="about.html">About</a>
-      <!--  <a href="contact.html">Contact</a> -->
     </nav>
-
-    <!-- Desktop Search bar far right (visible on desktop) -->
-    <form class="search-bar" action="articles.html" method="get">
-      <input type="text" name="search" placeholder="Search articles..." />
+    <form class="q-search" action="articles.html" method="get">
+      <input type="text" name="search" placeholder="Search articles…">
       <button type="submit">Search</button>
     </form>
-
-    <!-- Hamburger Button (ONLY visible on mobile) -->
     <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu">
       <span></span>
       <span></span>
@@ -65,64 +61,75 @@
   </div>
 </header>
 
-<!-- Mobile Navigation Overlay (only for mobile) -->
+<!-- Mobile Navigation Overlay -->
 <div class="nav-overlay" id="nav-overlay"></div>
 
-<!-- Mobile Navigation Menu (only for mobile) -->
+<!-- Mobile Navigation Menu -->
 <nav class="nav-mobile" id="nav-mobile">
   <div class="nav-mobile-header">
     <div class="nav-mobile-title">Navigation</div>
     <button class="nav-mobile-close" id="nav-close" aria-label="Close navigation menu">×</button>
   </div>
-
-  <!-- Mobile Search -->
   <div class="nav-mobile-search">
     <form action="articles.html" method="get">
-      <input type="text" name="search" placeholder="Search articles...">
+      <input type="text" name="search" placeholder="Search articles…">
       <button type="submit">Search</button>
     </form>
   </div>
-
-  <!-- Mobile Menu Links (same as desktop) -->
   <div class="nav-mobile-menu">
     <a href="index.html" class="active">Home</a>
     <a href="articles.html">Articles</a>
     <a href="about.html">About</a>
-    <!-- <a href="contact.html">Contact</a> -->
   </div>
 </nav>
 
-  <!-- ====== Main Content ====== -->
-  <main>
-    <section id="mission" class="container">
-      <h2>Our Mission</h2>
-      <p>
-         <strong>At Quantum Research Brief, we help you stay up to date with the latest advances in quantum research by providing concise summaries of the most recent advancements in the field.</strong>
-      </p>
-    </section>
+<!-- ====== Main Content ====== -->
+<main>
 
-    <!--  Latest Articles -->
-    <section class="featured-articles container">
-      <h2>Latest Articles</h2>
-      <div class="article-cards" id="latest-articles">
-        <p>Loading latest articles...</p>
+  <!-- Hero / Mission -->
+  <section class="q-hero">
+    <div class="q-container">
+      <div class="q-hero-eyebrow">Vol. 1 · Published since September 2025</div>
+      <h1 class="q-hero-title">The latest advances in quantum research, in minute-reads.</h1>
+      <p class="q-hero-deck">We help researchers and the quantum-curious stay current with concise, technical summaries of recent breakthroughs in quantum computing, sensing, communications, and foundations.</p>
+    </div>
+  </section>
+
+  <!-- Latest Articles -->
+  <section class="q-section">
+    <div class="q-container">
+      <div class="q-section-head">
+        <h2 class="q-section-title">Latest articles</h2>
+        <a class="q-section-link" href="articles.html">All articles →</a>
       </div>
-    </section>
-  </main>
+      <div class="q-grid" id="latest-articles">
+        <p>Loading latest articles…</p>
+      </div>
+    </div>
+  </section>
 
-  <!-- ====== Footer ====== -->
-  <footer class="container">
-    <p>&copy; <span id="copyright-year"></span> Quantum Research Brief. All rights reserved.</p>
-  </footer>
-  <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+</main>
 
-  <!-- ✅ DOMPurify for XSS protection -->
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+<!-- ====== Footer ====== -->
+<footer class="q-footer">
+  <div class="q-container q-footer-inner">
+    <div class="q-footer-mark">
+      <img src="data/img/logoQRB-WO.png" alt="">
+      <div>
+        <div class="q-footer-word">Quantum Research Brief</div>
+        <div class="q-footer-tag">Concise summaries of the latest advances in quantum research.</div>
+      </div>
+    </div>
+    <div class="q-footer-legal">
+      © <span id="copyright-year"></span> Quantum Research Brief. All rights reserved.<br>
+      <a href="about.html">About</a> · <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
 
-  <!-- ====== Shared Mobile Menu ====== -->
-  <script src="js/mobile-menu.js"></script>
-
-  <!-- ====== External Script ====== -->
-  <script src="js/index-loader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+<script src="js/mobile-menu.js"></script>
+<script src="js/index-loader.js"></script>
 </body>
 </html>

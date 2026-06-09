@@ -23,9 +23,11 @@
   <meta property="twitter:description" content="Browse all quantum research articles covering quantum computing, quantum sensing, quantum communications, and the latest advances in quantum technology." />
   <meta property="twitter:image" content="https://www.quantumresearchbrief.com/data/img/Logo-QRB.png" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" type="image/png" href="/data/img/favicon.png">
-  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZRLG6DH5Z"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -34,30 +36,23 @@
     gtag('config', 'G-ZZRLG6DH5Z');
   </script>
 </head>
-<body class="articles-page">
- <!-- ====== Header ====== -->
-<header>
-  <div class="header-container container">
-    <!-- Logo on far left -->
-    <a href="index.html" class="site-logo">
-      <img src="data/img/Logo-QRB.png" alt="Quantum Research Brief Logo">
-    </a>
+<body>
 
-    <!-- Desktop Navigation center-left (visible on desktop) -->
-    <nav class="nav-menu">
+<!-- ====== Masthead ====== -->
+<header class="q-masthead">
+  <div class="q-container q-masthead-inner">
+    <a href="index.html" class="q-logo">
+      <img src="data/img/Logo-QRB.png" alt="Quantum Research Brief">
+    </a>
+    <nav class="q-nav">
       <a href="index.html">Home</a>
       <a href="articles.html" class="active">Articles</a>
       <a href="about.html">About</a>
-      <!--  <a href="contact.html">Contact</a> -->
     </nav>
-
-    <!-- Desktop Search bar far right (visible on desktop) -->
-    <form class="search-bar" action="articles.html" method="get">
-      <input type="text" name="search" placeholder="Search articles..." />
+    <form class="q-search" action="articles.html" method="get">
+      <input type="text" name="search" placeholder="Search articles…">
       <button type="submit">Search</button>
     </form>
-
-    <!-- Hamburger Button (ONLY visible on mobile) -->
     <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu">
       <span></span>
       <span></span>
@@ -66,67 +61,78 @@
   </div>
 </header>
 
-<!-- Mobile Navigation Overlay (only for mobile) -->
+<!-- Mobile Navigation Overlay -->
 <div class="nav-overlay" id="nav-overlay"></div>
 
-<!-- Mobile Navigation Menu (only for mobile) -->
+<!-- Mobile Navigation Menu -->
 <nav class="nav-mobile" id="nav-mobile">
   <div class="nav-mobile-header">
     <div class="nav-mobile-title">Navigation</div>
     <button class="nav-mobile-close" id="nav-close" aria-label="Close navigation menu">×</button>
   </div>
-
-  <!-- Mobile Search -->
   <div class="nav-mobile-search">
     <form action="articles.html" method="get">
-      <input type="text" name="search" placeholder="Search articles...">
+      <input type="text" name="search" placeholder="Search articles…">
       <button type="submit">Search</button>
     </form>
   </div>
-
-  <!-- Mobile Menu Links -->
   <div class="nav-mobile-menu">
     <a href="index.html">Home</a>
     <a href="articles.html" class="active">Articles</a>
     <a href="about.html">About</a>
-    <!-- <a href="contact.html">Contact</a> -->
   </div>
 </nav>
 
-  <main class="container">
-    <section class="search-summary">
-      <h2 id="search-title">All Articles</h2>
-    </section>
+<!-- ====== Main Content ====== -->
+<main class="q-section">
+  <div class="q-container">
 
-    <!-- Filter + Sort Controls -->
-    <section class="controls">
-      <div class="sort">
-        <label for="sort-select">Sort by:</label>
+    <div class="q-section-head">
+      <h2 class="q-section-title" id="search-title">All articles</h2>
+      <span class="q-section-link" id="results-count"></span>
+    </div>
+
+    <!-- Category filter chips (populated by JS) -->
+    <div class="q-filters" id="category-filters"></div>
+
+    <!-- Sort + count controls -->
+    <div class="q-list-controls">
+      <div class="q-list-count" id="list-count"></div>
+      <div class="q-sort">
+        <label for="sort-select">Sort by</label>
         <select id="sort-select">
-          <option value="newest">Newest First</option>
-          <option value="oldest">Oldest First</option>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
         </select>
       </div>
-    </section>
+    </div>
 
-    <!-- Article Results -->
-    <section id="articles-list" class="article-cards">
-      <!-- Articles will be inserted here via JS -->
-    </section>
-   
-  </main>
+    <!-- Article list (populated by JS) -->
+    <div class="q-list" id="articles-list"></div>
 
-  <footer class="container">
-    <p>&copy; <span id="copyright-year"></span> Quantum Research Brief. All rights reserved.</p>
-  </footer>
-  <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+  </div>
+</main>
 
-  <!-- ✅ DOMPurify for XSS protection -->
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+<!-- ====== Footer ====== -->
+<footer class="q-footer">
+  <div class="q-container q-footer-inner">
+    <div class="q-footer-mark">
+      <img src="data/img/logoQRB-WO.png" alt="">
+      <div>
+        <div class="q-footer-word">Quantum Research Brief</div>
+        <div class="q-footer-tag">Concise summaries of the latest advances in quantum research.</div>
+      </div>
+    </div>
+    <div class="q-footer-legal">
+      © <span id="copyright-year"></span> Quantum Research Brief. All rights reserved.<br>
+      <a href="about.html">About</a> · <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
 
-  <!-- ✅ Shared Mobile Menu -->
-  <script src="js/mobile-menu.js"></script>
-
-  <script src="js/articles-page.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+<script src="js/mobile-menu.js"></script>
+<script src="js/articles-page.js"></script>
 </body>
 </html>

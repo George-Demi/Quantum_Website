@@ -1,17 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Search form redirect functionality
-  const searchForm = document.getElementById("search-form");
-  if (searchForm) {
-    searchForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const query = document.getElementById("search-input").value.trim();
-      if (query) {
-        window.location.href = `articles.html?search=${encodeURIComponent(query)}`;
-      }
-    });
-  }
-
-  // Load latest articles functionality
   const container = document.getElementById("latest-articles");
   if (!container) return;
 
@@ -25,32 +12,44 @@ document.addEventListener("DOMContentLoaded", () => {
         .slice(0, 6);
 
       latest.forEach(article => {
-        const card = document.createElement("article");
-        card.className = "card";
+        const card = document.createElement("a");
+        card.className = "q-card" + (article.hideImage ? " q-card-textonly" : "");
+        card.href = `article.html?id=${article.id}`;
 
-        const img = document.createElement("img");
-        img.src = article.image;
-        img.alt = article.title;
-        img.className = "card-image";
+        if (!article.hideImage && article.image) {
+          const img = document.createElement("img");
+          img.src = article.image;
+          img.alt = article.title;
+          img.className = "q-card-img";
+          img.loading = "lazy";
+          card.appendChild(img);
+        }
 
-        const cardContent = document.createElement("div");
-        cardContent.className = "card-content";
+        if (article.eyebrow) {
+          const eyebrow = document.createElement("div");
+          eyebrow.className = "q-card-eyebrow";
+          eyebrow.textContent = article.eyebrow;
+          card.appendChild(eyebrow);
+        }
 
-        const h3 = document.createElement("h3");
-        h3.textContent = article.title;
+        const title = document.createElement("h3");
+        title.className = "q-card-title";
+        title.textContent = article.title;
+        card.appendChild(title);
 
-        const p = document.createElement("p");
-        p.textContent = article.summary;
+        const summary = document.createElement("p");
+        summary.className = "q-card-summary";
+        summary.textContent = article.summary;
+        card.appendChild(summary);
 
-        const a = document.createElement("a");
-        a.href = `article.html?id=${article.id}`;
-        a.textContent = "Read more";
+        const meta = document.createElement("div");
+        meta.className = "q-card-meta";
+        const dateStr = new Date(article.date + "T00:00:00").toLocaleDateString("en-US", {
+          year: "numeric", month: "long", day: "numeric"
+        });
+        meta.textContent = dateStr;
+        card.appendChild(meta);
 
-        cardContent.appendChild(h3);
-        cardContent.appendChild(p);
-        cardContent.appendChild(a);
-        card.appendChild(img);
-        card.appendChild(cardContent);
         container.appendChild(card);
       });
     })

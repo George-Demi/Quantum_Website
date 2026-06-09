@@ -3,53 +3,121 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact | Quantum Reaserch Brief </title>
+
+  <title>Contact | Quantum Research Brief</title>
+  <meta name="description" content="Contact Quantum Research Brief — send us a question, suggestion, or collaboration inquiry." />
+  <link rel="canonical" href="https://www.quantumresearchbrief.com/contact.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.quantumresearchbrief.com/contact.html" />
+  <meta property="og:title" content="Contact | Quantum Research Brief" />
+  <meta property="og:description" content="Contact Quantum Research Brief — send us a question, suggestion, or collaboration inquiry." />
+  <meta property="og:image" content="https://www.quantumresearchbrief.com/data/brand-assets/qrb-header-lockup.png" />
+  <meta property="og:site_name" content="Quantum Research Brief" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://www.quantumresearchbrief.com/contact.html" />
+  <meta property="twitter:title" content="Contact | Quantum Research Brief" />
+  <meta property="twitter:description" content="Contact Quantum Research Brief — send us a question, suggestion, or collaboration inquiry." />
+  <meta property="twitter:image" content="https://www.quantumresearchbrief.com/data/brand-assets/qrb-header-lockup.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data/brand-assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="data/brand-assets/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="data/brand-assets/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="data/brand-assets/apple-touch-icon.png" sizes="180x180">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZRLG6DH5Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZZRLG6DH5Z');
+  </script>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1><a href="index.html">Quantum Reaserch Brief </a></h1>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="articles.html">Articles</a>
-        <a href="about.html">About</a>
-        <!--  <a href="contact.html" class = "active"> Contact</a> -->
-      </nav>
+
+<!-- ====== Masthead ====== -->
+<header class="q-masthead">
+  <div class="q-container q-masthead-inner">
+    <a href="index.html" class="q-logo" aria-label="Quantum Research Brief – Homepage">
+      <img src="data/brand-assets/qrb-monogram.svg" alt="" aria-hidden="true" class="q-logo-monogram">
+      <img src="data/brand-assets/qrb-wordmark-stacked.svg" alt="Quantum Research Brief" class="q-logo-wordmark">
+    </a>
+    <nav class="q-nav">
+      <a href="index.html">Home</a>
+      <a href="articles.html">Articles</a>
+      <a href="about.html">About</a>
+    </nav>
+    <form class="q-search" action="articles.html" method="get">
+      <input type="text" name="search" placeholder="Search articles…">
+      <button type="submit">Search</button>
+    </form>
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Overlay -->
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- Mobile Navigation Menu -->
+<nav class="nav-mobile" id="nav-mobile">
+  <div class="nav-mobile-header">
+    <div class="nav-mobile-title">Navigation</div>
+    <button class="nav-mobile-close" id="nav-close" aria-label="Close navigation menu">×</button>
+  </div>
+  <div class="nav-mobile-search">
+    <form action="articles.html" method="get">
+      <input type="text" name="search" placeholder="Search articles…">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <div class="nav-mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="articles.html">Articles</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
+
+<!-- ====== Contact ====== -->
+<main>
+  <div class="q-about">
+    <div class="q-about-head">
+      <div class="q-article-eyebrow">Contact</div>
+      <h1 class="q-article-title">Get in Touch</h1>
     </div>
-        <!--  Intro + Search -->
-    <section class="intro container">
-      <!-- <h2>Explore Quantum Realms, Algorithms, and the Science That Shapes Tomorrow</h2> -->
-      <!--<p>Dive into curated articles spanning beginner to advanced topics in quantum mechanics, computing, AI, and more.</p> -->
-      <form id="search-form">
-        <input type="text" id="search-input" placeholder="Search articles..." />
-        <button type="submit">🔍</button>
-      </form>
-    </section>
-  </header>
+    <div class="q-about-body">
+      <p>We'd love to hear from you! Whether you have questions, suggestions, or want to collaborate — reach out at <a href="mailto:info@quantumresearchbrief.com">info@quantumresearchbrief.com</a>.</p>
+    </div>
+  </div>
+</main>
 
-  <main class="container">
-    <section class="contact">
-      <h2>Contact Us</h2>
-      <p>We’d love to hear from you! Whether you have questions, suggestions, or want to collaborate — reach out below.</p>
+<!-- ====== Footer ====== -->
+<footer class="q-footer">
+  <div class="q-container q-footer-inner">
+    <div class="q-footer-mark">
+      <img src="data/brand-assets/qrb-monogram-white.svg" alt="">
+      <div>
+        <div class="q-footer-word">Quantum Research Brief</div>
+        <div class="q-footer-tag">Concise summaries of the latest advances in quantum research.</div>
+      </div>
+    </div>
+    <div class="q-footer-legal">
+      © <span id="copyright-year"></span> Quantum Research Brief. All rights reserved.<br>
+      <a href="about.html">About</a> · <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
 
-      <form class="contact-form">
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" required />
-
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required />
-
-        <label for="message">Message:</label>
-        <textarea id="message" name="message" rows="5" required></textarea>
-
-        <button type="submit">Send Message</button>
-      </form>
-    </section>
-  </main>
-
-  <footer class="container">
-    <p>&copy; 2025 Quantum Reaserch Brief . All rights reserved.</p>
-  </footer>
+<script src="js/mobile-menu.js"></script>
 </body>
 </html>

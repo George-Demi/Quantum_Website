@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>404 Not Found | Quantum Research Brief</title>
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="icon" type="image/png" href="/data/img/favicon.png">
+  <link rel="icon" href="data/brand-assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="data/brand-assets/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="data/brand-assets/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="data/brand-assets/apple-touch-icon.png" sizes="180x180">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZRLG6DH5Z"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -52,17 +55,51 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1><a href="index.html">Quantum Research Brief</a></h1>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="articles.html">Articles</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
+<!-- ====== Masthead ====== -->
+<header class="q-masthead">
+  <div class="q-container q-masthead-inner">
+    <a href="index.html" class="q-logo" aria-label="Quantum Research Brief – Homepage">
+      <img src="data/brand-assets/qrb-monogram.svg" alt="" aria-hidden="true" class="q-logo-monogram">
+      <img src="data/brand-assets/qrb-wordmark-stacked.svg" alt="Quantum Research Brief" class="q-logo-wordmark">
+    </a>
+    <nav class="q-nav">
+      <a href="index.html">Home</a>
+      <a href="articles.html">Articles</a>
+      <a href="about.html">About</a>
+    </nav>
+    <form class="q-search" action="articles.html" method="get">
+      <input type="text" name="search" placeholder="Search articles…">
+      <button type="submit">Search</button>
+    </form>
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Overlay -->
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- Mobile Navigation Menu -->
+<nav class="nav-mobile" id="nav-mobile">
+  <div class="nav-mobile-header">
+    <div class="nav-mobile-title">Navigation</div>
+    <button class="nav-mobile-close" id="nav-close" aria-label="Close navigation menu">×</button>
+  </div>
+  <div class="nav-mobile-search">
+    <form action="articles.html" method="get">
+      <input type="text" name="search" placeholder="Search articles…">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <div class="nav-mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="articles.html">Articles</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
 
   <main class="not-found">
     <h1>404</h1>
@@ -70,11 +107,23 @@
     <a href="index.html">Back to Homepage</a>
   </main>
 
-  <footer>
-    <div class="container">
-      <p>&copy; <span id="copyright-year"></span> Quantum Research Brief. All rights reserved.</p>
+<!-- ====== Footer ====== -->
+<footer class="q-footer">
+  <div class="q-container q-footer-inner">
+    <div class="q-footer-mark">
+      <img src="data/brand-assets/qrb-monogram-white.svg" alt="">
+      <div>
+        <div class="q-footer-word">Quantum Research Brief</div>
+        <div class="q-footer-tag">Concise summaries of the latest advances in quantum research.</div>
+      </div>
     </div>
-  </footer>
-  <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+    <div class="q-footer-legal">
+      © <span id="copyright-year"></span> Quantum Research Brief. All rights reserved.<br>
+      <a href="about.html">About</a> · <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+<script src="js/mobile-menu.js"></script>
 </body>
 </html>
